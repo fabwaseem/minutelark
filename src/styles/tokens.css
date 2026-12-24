@@ -1,0 +1,273 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Copyright (C) 2026 Waseem Anjum
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/literata/opsz-italic.css";
+@import "@fontsource-variable/karla/wght.css";
+
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --desk: #ebe0c9;
+  --sheet: #f5ecd9;
+  --paper: #fdf7e9;
+  --feint: #cfdbe0;
+  --edge: #d2c4a5;
+  --edge-strong: #877a61;
+  --ink: #17243a;
+  --pencil: #5e5442;
+  --blue: #24508a;
+  --blue-wash: #d8e2ec;
+  --on-blue: #fdf7e9;
+  --sepia: #7a4b1e;
+  --margin: #c4473c;
+  --margin-ink: #a8342a;
+  --marker: #f6df74;
+  --marker-ink: #17243a;
+  --hover: rgb(23 36 58 / 0.07);
+  --press: rgb(23 36 58 / 0.13);
+  --float: 0 1px 2px rgb(23 36 58 / 0.14), 0 10px 28px -6px rgb(23 36 58 / 0.24);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #10161d;
+  --sheet: #161d26;
+  --paper: #1b232d;
+  --feint: #26313c;
+  --edge: #34414e;
+  --edge-strong: #6d7c89;
+  --ink: #ede6d6;
+  --pencil: #afa796;
+  --blue: #8db4e8;
+  --blue-wash: #253a55;
+  --on-blue: #10161d;
+  --sepia: #dba873;
+  --margin: #e8776b;
+  --margin-ink: #f09387;
+  --marker: #6a5b14;
+  --marker-ink: #fbf6d9;
+  --hover: rgb(237 230 214 / 0.07);
+  --press: rgb(237 230 214 / 0.13);
+  --float: 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 34px -6px rgb(0 0 0 / 0.65);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-paper: var(--paper);
+  --color-feint: var(--feint);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-ink: var(--ink);
+  --color-pencil: var(--pencil);
+  --color-blue: var(--blue);
+  --color-blue-wash: var(--blue-wash);
+  --color-on-blue: var(--on-blue);
+  --color-sepia: var(--sepia);
+  --color-margin: var(--margin);
+  --color-margin-ink: var(--margin-ink);
+  --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --font-sans: "Karla Variable", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+  --radius-ctl: 3px;
+  --radius-float: 6px;
+  --shadow-float: var(--float);
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --ease-page: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font: 14px / 18px var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+  }
+  button,
+  [role="menuitem"],
+  select {
+    cursor: default;
+  }
+  input,
+  textarea,
+  .readable {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  ::selection {
+    background: var(--marker);
+    color: var(--marker-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--edge);
+    border: 3px solid transparent;
+    border-radius: 6px;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--edge-strong);
+  }
+}
+
+@layer components {
+  .field {
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--edge-strong);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink);
+    width: 100%;
+  }
+  textarea.field {
+    height: auto;
+    padding: 5px 8px;
+    resize: none;
+  }
+  .field::placeholder {
+    color: var(--pencil);
+  }
+  .field:focus-visible {
+    outline-offset: -1px;
+  }
+  .field:disabled {
+    opacity: 0.55;
+  }
+
+  /* The page. Everything on it sits on 26 px rules. */
+  .ruled {
+    background-color: var(--paper);
+    background-image: linear-gradient(to bottom, transparent 25px, var(--feint) 25px);
+    background-size: 100% 26px;
+    background-attachment: local;
+  }
+  /* The holes along the top of the next sheet. */
+  .perforated {
+    background:
+      radial-gradient(circle at center, var(--paper) 3.5px, var(--edge) 3.5px 4.5px, transparent 5px) 0 0 /
+      26px 100% repeat-x;
+  }
+  .on-rule {
+    font-family: var(--font-serif);
+    font-size: var(--reading, 15.5px);
+    line-height: 26px;
+  }
+  .word {
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .word:hover {
+    background: var(--hover);
+  }
+  .word[data-now] {
+    background: var(--marker);
+    color: var(--marker-ink);
+    box-shadow: 0 0 0 1px var(--marker);
+  }
+  .word[data-unsure] {
+    text-decoration: underline dotted var(--edge-strong) 1.5px;
+    text-underline-offset: 4px;
+  }
+  mark {
+    background: var(--marker);
+    color: var(--marker-ink);
+    border-radius: 2px;
+  }
+
+  .floating {
+    background: var(--sheet);
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    box-shadow: var(--float);
+    outline: none;
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  .floating[data-starting-style],
+  .floating[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  .floating[data-instant] {
+    transition: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@utility arrive {
+  animation: arrive 180ms var(--ease-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: this preference beats every component. */
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows contrast themes drop backgrounds, which carry selection and marks. */
+@media (forced-colors: active) {
+  .bg-margin,
+  .bg-blue,
+  .bg-ink,
+  .bg-pencil {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  [aria-current]:not([aria-current="false"]),
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [data-highlighted],
+  [data-now] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  :is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-highlighted]) * {
+    color: HighlightText;
+  }
+}

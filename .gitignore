@@ -1,0 +1,32 @@
+node_modules
+dist
+target
+release
+src-tauri/gen/schemas
+
+# Private or local
+.fixtures
+.internal
+.dev-keys
+*.key
+*.pem
+.env*
+*.db
+*.db-*
+*.log
+.DS_Store
+
+# Test output
+test-results
+playwright-report
+
+# Too large. `pnpm voices` downloads them.
+src-tauri/voices/*
+!src-tauri/voices/*.txt
+
+# Only the pictures that the documentation uses.
+docs/screenshots/*
+!docs/screenshots/meeting.png
+!docs/screenshots/recording.png
+!docs/screenshots/account.png
+!docs/screenshots/follow-up.png

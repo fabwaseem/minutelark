@@ -1,0 +1,7 @@
+speaker.onnx is wespeaker_en_voxceleb_CAM++_LM.onnx, unchanged, from the
+WeSpeaker project (https://github.com/wenet-e2e/wespeaker), in the ONNX form
+published by sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx).
+
+WeSpeaker states that its VoxCeleb models follow the licence of the VoxCeleb
+dataset: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
