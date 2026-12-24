@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Waseem Anjum
 //! Reads the sample meeting aloud with the voices built into Windows, so the
 //! sample has real audio without shipping or downloading any.
+use std::sync::{Mutex, PoisonError};
+
 use windows::Media::SpeechSynthesis::{SpeechSynthesizer, VoiceGender};
 use windows::Storage::Streams::DataReader;
 use windows::core::{HSTRING, Result};
@@ -11,8 +13,12 @@ pub struct Spoken {
     pub samples: Vec<f32>,
 }
 
+/// Windows can end the whole process when two threads make speech at once.
+static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+
 /// `second` picks a different voice from the first where one is installed.
 pub fn speak(text: &str, second: bool) -> Result<Spoken> {
+    let _one = ONE_AT_A_TIME.lock().unwrap_or_else(PoisonError::into_inner);
     let synth = SpeechSynthesizer::new()?;
     let want = if second { VoiceGender::Female } else { VoiceGender::Male };
     let english: Vec<_> = SpeechSynthesizer::AllVoices()?
@@ -58,4 +64,19 @@ fn parse(b: &[u8]) -> Spoken {
         at += 8 + len + (len & 1);
     }
     Spoken { rate, samples: vec![] }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// This used to end the process now and then. A PC without voices gives an error instead.
+    #[test]
+    fn speaking_from_several_threads_is_safe() {
+        std::thread::scope(|s| {
+            for t in 0..4 {
+                s.spawn(move || (0..15).for_each(|_| drop(speak("Good morning.", t % 2 == 0))));
+            }
+        });
+    }
 }
